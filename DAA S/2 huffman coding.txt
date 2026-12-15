@@ -1,0 +1,47 @@
+from collections import Counter
+
+def huffman_encoding(text):
+    freq = Counter(text)
+
+    nodes = [[f, ch, None, None] for ch, f in freq.items()]
+
+    # Build Huffman Tree
+    while len(nodes) > 1:
+        nodes.sort(key=lambda node: node[0])
+        left = nodes.pop(0)
+        right = nodes.pop(0)
+
+        new = [left[0] + right[0], None, left, right]
+        nodes.append(new)
+
+    codes = {}
+
+    # Generate Huffman Codes
+    def generate(node, code):
+        if node[1] is not None:
+            codes[node[1]] = code if code else "0"
+            return
+
+        generate(node[2], code + "0")
+        generate(node[3], code + "1")
+
+    generate(nodes[0], "")
+
+    # Encode Text
+    encoded = ""
+    for ch in text:
+        encoded += codes[ch]
+
+    return codes, encoded
+
+
+text = input("Enter the string: ")
+
+codes, encoded = huffman_encoding(text)
+
+print("\nHuffman Codes:")
+for ch, code in codes.items():
+    print(ch, ":", code)
+
+print("\nEncoded Text:")
+print(encoded)

@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract BankAccount {
+
+    uint public balance;
+
+    // Deposit money
+    function deposit(uint amount) public {
+        balance += amount;
+    }
+
+    // Withdraw money
+    function withdraw(uint amount) public {
+        require(amount <= balance, "Insufficient balance");
+        balance -= amount;
+    }
+
+    // Show account balance
+    function showBalance() public view returns (uint) {
+        return balance;
+    }
+}

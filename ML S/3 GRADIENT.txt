@@ -1,0 +1,25 @@
+# Gradient Descent Algorithm 
+# Step 1: Define the function 
+def function(x): 
+return (x + 3) ** 2 
+# Step 2: Define the derivative 
+def derivative(x): 
+return 2 * (x + 3) 
+# Step 3: Initialize parameters 
+x = 2 
+learning_rate = 0.1 
+iterations = 20 
+# Step 4: Display function details 
+print("Function: y = (x + 3)^2") 
+print("Starting point: x =", x) 
+print("Learning Rate:", learning_rate) 
+print("\nIteration\tX\t\tY") 
+# Step 5: Apply Gradient Descent 
+for i in range(iterations): 
+y = function(x) 
+print(f"{i}\t\t{x:.6f}\t{y:.6f}") 
+x = x - learning_rate * derivative(x) 
+# Step 6: Display local minimum 
+print("\nLocal Minimum:") 
+print("X =", round(x, 6)) 
+print("Y =", round(function(x), 6))
