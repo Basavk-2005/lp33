@@ -1,0 +1,94 @@
+//huffman encoding
+import heapq
+
+# Node class
+class Node:
+    def __init__(self, char, freq):
+        self.char = char
+        self.freq = freq
+        self.left = None
+        self.right = None
+
+    def __lt__(self, other):
+        return self.freq < other.freq
+
+
+# Generate Huffman Codes
+def generate_codes(root, code, huffman_codes):
+    if root is None:
+        return
+
+    if root.char is not None:
+        huffman_codes[root.char] = code if code else "0"
+        return
+
+    generate_codes(root.left, code + "0", huffman_codes)
+    generate_codes(root.right, code + "1", huffman_codes)
+
+
+# Main Program
+text = input("Enter a string: ")
+
+# Calculate character frequencies
+freq = {}
+
+for char in text:
+    freq[char] = freq.get(char, 0) + 1
+
+# Create Min Heap
+heap = []
+
+for char, count in freq.items():
+    heapq.heappush(heap, Node(char, count))
+
+# Build Huffman Tree using Greedy Strategy
+while len(heap) > 1:
+    left = heapq.heappop(heap)
+    right = heapq.heappop(heap)
+
+    new_node = Node(None, left.freq + right.freq)
+    new_node.left = left
+    new_node.right = right
+
+    heapq.heappush(heap, new_node)
+
+# Generate Huffman Codes
+huffman_codes = {}
+
+if heap:
+    root = heap[0]
+    generate_codes(root, "", huffman_codes)
+
+# Display Character Frequencies
+print("\nCharacter Frequencies:")
+for char, count in freq.items():
+    print(char, ":", count)
+
+# Display Huffman Codes
+print("\nHuffman Codes:")
+for char, code in huffman_codes.items():
+    print(char, ":", code)
+
+# Encode Original Text
+encoded_text = ""
+
+for char in text:
+    encoded_text += huffman_codes[char]
+
+print("\nEncoded Text:", encoded_text)
+
+# Calculate Sizes
+original_size = len(text) * 8
+compressed_size = len(encoded_text)
+
+print("\nOriginal Size:", original_size, "bits")
+print("Compressed Size:", compressed_size, "bits")
+
+
+# Time and Space Complexity:
+#
+# Time Complexity: O(n + k log k)
+# Space Complexity: O(n + k)
+#
+# n = Length of input string
+# k = Number of distinct characters

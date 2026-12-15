@@ -1,0 +1,54 @@
+# Fibonacci Series using Recursive and Non-Recursive Methods
+
+# Non-Recursive Function
+def fibonacci_non_recursive(n):
+    a, b = 0, 1
+    series = []
+
+    for i in range(n):
+        series.append(a)
+        a, b = b, a + b
+
+    return series
+
+
+# Recursive Function
+def fibonacci_recursive(n):
+    if n <= 1:
+        return n
+    return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+
+# Main Program
+n = int(input("Enter the number of terms: "))
+
+# Non-Recursive Output
+print("\nNon-Recursive Fibonacci Series:")
+series = fibonacci_non_recursive(n)
+
+for i in range(n):
+    print("Fibonacci number at position", i, "=", series[i])
+
+print("Series:", *series)
+
+# Recursive Output
+print("\nRecursive Fibonacci Series:")
+recursive_series = []
+
+for i in range(n):
+    num = fibonacci_recursive(i)
+    recursive_series.append(num)
+    print("Fibonacci number at position", i, "=", num)
+
+print("Series:", *recursive_series)
+
+
+# Time and Space Complexity:
+#
+# Non-Recursive:
+# Time Complexity: O(n)
+# Space Complexity: O(n)  [for storing the series]
+#
+# Recursive:
+# Time Complexity: O(2^n)
+# Space Complexity: O(n)

@@ -1,0 +1,98 @@
+# N-Queens Problem using Backtracking
+
+def print_board(board, n):
+    for i in range(n):
+        for j in range(n):
+            print(board[i][j], end=" ")
+        print()
+
+
+# Check whether position is safe
+def is_safe(board, row, col, n):
+
+    # Check column
+    for i in range(row):
+        if board[i][col] == 1:
+            return False
+
+    # Check left diagonal
+    i, j = row - 1, col - 1
+    while i >= 0 and j >= 0:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j -= 1
+
+    # Check right diagonal
+    i, j = row - 1, col + 1
+    while i >= 0 and j < n:
+        if board[i][j] == 1:
+            return False
+        i -= 1
+        j += 1
+
+    return True
+
+
+# Backtracking function
+def solve(board, row, n):
+
+    if row == n:
+        return True
+
+    for col in range(n):
+
+        if is_safe(board, row, col, n):
+            board[row][col] = 1
+
+            if solve(board, row + 1, n):
+                return True
+
+            # Backtrack
+            board[row][col] = 0
+
+    return False
+
+
+# Main Program
+n = int(input("Enter number of Queens: "))
+
+if n < 1:
+    print("Enter a positive number.")
+
+else:
+    board = [[0 for j in range(n)] for i in range(n)]
+
+    # Initially place first Queen at (0,0)
+    board[0][0] = 1
+
+    print("\nInitial Matrix:")
+    print_board(board, n)
+
+    # Try remaining Queens
+    if solve(board, 1, n):
+        print("\nFinal N-Queens Matrix:")
+        print_board(board, n)
+
+    else:
+        print("\nBacktracking from first Queen...")
+
+        # Remove first Queen and try next positions
+        board[0][0] = 0
+
+        for col in range(1, n):
+            if is_safe(board, 0, col, n):
+                board[0][col] = 1
+
+                if solve(board, 1, n):
+                    print("\nFinal N-Queens Matrix:")
+                    print_board(board, n)
+                    break
+
+                board[0][col] = 0
+        else:
+            print("Solution does not exist.")
+
+
+# Time Complexity: O(N!)
+# Space Complexity: O(N^2)
